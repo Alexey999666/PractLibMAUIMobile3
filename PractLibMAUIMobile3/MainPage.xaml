@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PractLibMAUIMobile3.MainPage"
+             Title="Управление книгами">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <HorizontalStackLayout Grid.Row="0" 
+                               Padding="10" 
+                               Spacing="10">
+            <Button Text="Добавить" 
+                    Clicked="OnAddClicked"
+                    BackgroundColor="Green"
+                    TextColor="White"/>
+            <Button Text="Изменить" 
+                    Clicked="OnEditClicked"
+                    BackgroundColor="Blue"
+                    TextColor="White"/>
+            <Button Text="Удалить" 
+                    Clicked="OnDeleteClicked"
+                    BackgroundColor="Red"
+                    TextColor="White"/>
+            <Button Text="Обновить" 
+                    Clicked="OnRefreshClicked"
+                    BackgroundColor="Gray"
+                    TextColor="White"/>
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="BooksCollectionView" 
+                        Grid.Row="1"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" 
+                           BackgroundColor="LightGray" 
+                           Margin="5"
+                           CornerRadius="5">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" 
+                                   Text="Код:" 
+                                   FontAttributes="Bold"/>
+                            <Label Grid.Row="0" Grid.Column="1" 
+                                   Text="{Binding CopyId}"/>
+
+                            <Label Grid.Row="0" Grid.Column="2" 
+                                   Text="Статус:" 
+                                   FontAttributes="Bold"/>
+                            <Label Grid.Row="0" Grid.Column="3" 
+                                   Text="{Binding AvailabilityStatus}"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" 
+                                   Text="Книга:" 
+                                   FontAttributes="Bold"/>
+                            <Label Grid.Row="1" Grid.Column="1" 
+                                   Text="{Binding BookTitle}"/>
+
+                            <Label Grid.Row="1" Grid.Column="2" 
+                                   Text="Автор:" 
+                                   FontAttributes="Bold"/>
+                            <Label Grid.Row="1" Grid.Column="3" 
+                                   Text="{Binding BookAuthor}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
